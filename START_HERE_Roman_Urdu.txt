@@ -1,0 +1,44 @@
+UNIVERSITY EVENT MANAGEMENT SYSTEM - FINAL PACKAGE
+
+IMPORTANT: Aapka purana database aur registrations delete nahi honge. Lekin naye features ke liye SQL upgrade ek dafa run karna zaroori hai.
+
+STEP 1 - BACKUP
+Purane project folder ka backup bana lein. Apni downloaded sports image (images/sports-festival.jpg) ko naye project ke images folder mein copy karein. Agar images folder nahi hai to bana lein.
+
+STEP 2 - PROJECT FILES
+ZIP extract karein. Extracted UniversityEventManagementSystem folder ko C:\xampp\htdocs\ mein rakhein. Folder ke andar index.php hona chahiye.
+
+STEP 3 - DATABASE UPGRADE (ONE TIME ONLY)
+1. XAMPP mein Apache aur MySQL Start karein.
+2. Browser mein http://localhost/phpmyadmin kholein.
+3. Left side se university_events database select karein.
+4. SQL tab open karein.
+5. Is project ke database/upgrade.sql file ka poora code copy karke SQL box mein paste karein.
+6. Go/Run press karein.
+NOTE: upgrade.sql sirf ek dafa run karein. Agar ALTER TABLE wali line par duplicate column ka error aaye, matlab student_id pehle se add hai; us line ko skip karke baqi SQL statements run karein.
+
+STEP 4 - OPEN WEBSITE
+Home: http://localhost/UniversityEventManagementSystem/
+Events: http://localhost/UniversityEventManagementSystem/events.php
+Student Sign Up: http://localhost/UniversityEventManagementSystem/student/signup.php
+Student Login: http://localhost/UniversityEventManagementSystem/student/login.php
+Admin Login: http://localhost/UniversityEventManagementSystem/admin/login.php
+
+ADMIN DEMO LOGIN
+Username: admin
+Password: Admin@123
+Academic local demo ke liye hai. Real deployment se pehle credentials change karein.
+
+NEW FEATURES
+- Student account signup/login/logout and My Account page
+- Duplicate registration prevention by roll number + event
+- Admin can add/edit/delete events
+- Event-wise registration reports
+- Dashboard counters and existing registration search/delete
+
+IMPORTANT NOTES
+- Existing registrations table and old registration records are preserved by upgrade.sql.
+- Existing guest registration remains available; student login is optional.
+- Event delete does not delete old registration records.
+- Keep Apache and MySQL running while presenting the website.
+- This is an academic demo; it is not hardened for public internet deployment.
