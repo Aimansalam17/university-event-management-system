@@ -2,6 +2,7 @@
 session_start();
 if (empty($_SESSION['admin_logged_in'])) { header('Location: login.php'); exit; }
 require_once __DIR__ . '/../database/db.php';
+require_once __DIR__ . '/../database/seed_events.php';
 if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 $message = ''; $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
