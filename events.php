@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/database/db.php';
+require_once __DIR__ . '/database/seed_events.php';
 $pageTitle='Events';
 $events=$conn->query('SELECT * FROM events ORDER BY event_date IS NULL, event_date, id DESC')->fetchAll();
 require_once __DIR__ . '/includes/header.php';
