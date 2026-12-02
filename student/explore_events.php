@@ -2,6 +2,7 @@
 if (session_status() === PHP_SESSION_NONE) session_start();
 if (empty($_SESSION['student_id'])) { header('Location: /student/login.php'); exit; }
 require_once __DIR__ . '/../database/db.php';
+require_once __DIR__ . '/../database/seed_events.php';
 
 $search = trim($_GET['q'] ?? '');
 $category = trim($_GET['category'] ?? '');
