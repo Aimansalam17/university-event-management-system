@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/database/db.php';
+require_once __DIR__ . '/database/seed_events.php';
 $pageTitle = 'Home';
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -19,18 +20,16 @@ require_once __DIR__ . '/includes/header.php';
     <a class="text-link" href="events.php">View all events →</a>
   </div>
   <div class="card-grid">
-    <article class="event-card">
-      <img src="images/sports-festival.jpg" alt="University sports event">
-      <div class="event-card-body"><span class="tag">SPORTS</span><h3>Sports Festival</h3><p>Bring your energy and cheer for your team.</p><a href="register.php?event=Sports%20Festival" class="text-link">Register for this event →</a></div>
-    </article>
-    <article class="event-card">
-      <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=900&q=85" alt="Technology seminar in an auditorium">
-      <div class="event-card-body"><span class="tag">LEARNING</span><h3>Tech Seminar</h3><p>Explore ideas, technology and new opportunities.</p><a href="register.php?event=Tech%20Seminar" class="text-link">Register for this event →</a></div>
-    </article>
-    <article class="event-card">
-      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85" alt="University cultural celebration">
-      <div class="event-card-body"><span class="tag">CULTURE</span><h3>Cultural Festival</h3><p>Celebrate creativity, traditions and campus life.</p><a href="register.php?event=Cultural%20Festival" class="text-link">Register for this event →</a></div>
-    </article>
+    <?php
+      $featured = $conn->query('SELECT * FROM events ORDER BY event_date IS NULL, event_date, id DESC LIMIT 3')->fetchAll();
+      foreach ($featured as $event):
+        $image = $event['image_path'] ?: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=85';
+    ?>
+      <article class="event-card">
+        <img src="<?= htmlspecialchars($image) ?>" alt="<?= htmlspecialchars($event['event_name']) ?>" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=85';">
+        <div class="event-card-body"><span class="tag"><?= htmlspecialchars(strtoupper($event['category'])) ?></span><h3><?= htmlspecialchars($event['event_name']) ?></h3><p><?= htmlspecialchars($event['description']) ?></p><a href="register.php?event=<?= urlencode($event['event_name']) ?>" class="text-link">Register for this event →</a></div>
+      </article>
+    <?php endforeach; ?>
   </div>
 </section>
 
