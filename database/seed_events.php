@@ -8,15 +8,13 @@ try {
         'event_time' => "ALTER TABLE events ADD COLUMN event_time TIME NULL"
     ];
     foreach ($requiredColumns as $column => $alterSql) {
-        $check = $conn->prepare("SHOW COLUMNS FROM events LIKE ?");
-        $check->execute([$column]);
+        $check = $conn->query("SHOW COLUMNS FROM events LIKE " . $conn->quote($column));
         if (!$check->fetch()) {
             try {
                 $conn->exec($alterSql);
             } catch (PDOException $alterError) {
                 // Concurrent first page requests can race while adding the same column.
-                $recheck = $conn->prepare("SHOW COLUMNS FROM events LIKE ?");
-                $recheck->execute([$column]);
+                $recheck = $conn->query("SHOW COLUMNS FROM events LIKE " . $conn->quote($column));
                 if (!$recheck->fetch()) {
                     throw $alterError;
                 }
