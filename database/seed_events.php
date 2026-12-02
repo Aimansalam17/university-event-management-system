@@ -1,6 +1,12 @@
 <?php
-// Add starter events without blocking the site if the optional seed step fails.
+// Keep older live databases compatible with the current events page.
 try {
+    $venueColumn = $conn->query("SHOW COLUMNS FROM events LIKE 'venue'")->fetch();
+    if (!$venueColumn) {
+        $conn->exec("ALTER TABLE events ADD COLUMN venue VARCHAR(180) NOT NULL DEFAULT ''");
+    }
+
+    // Idempotent starter events; existing admin-edited events are preserved.
     $starterEvents = [
      ['AI & Innovation Showcase','Technology','Explore practical AI ideas, student prototypes and emerging technology projects.','https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1000&q=85','Innovation Lab',100],
      ['Debate & Public Speaking','Competition','Share your ideas, practise confident speaking and take part in a friendly campus debate.','https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=85','Main Auditorium',120],
@@ -13,5 +19,5 @@ try {
     $insertEvent = $conn->prepare('INSERT IGNORE INTO events (event_name,category,description,image_path,venue,capacity) VALUES (?,?,?,?,?,?)');
     foreach ($starterEvents as $event) { $insertEvent->execute($event); }
 } catch (Throwable $e) {
-    error_log('Optional starter-event seeding skipped: ' . $e->getMessage());
+    error_log('Starter event setup failed: ' . $e->getMessage());
 }
