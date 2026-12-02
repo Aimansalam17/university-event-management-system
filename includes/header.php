@@ -11,7 +11,7 @@ $isStudent = !empty($_SESSION['student_id']);
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= htmlspecialchars($pageTitle) ?> | UniEvents</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=20261202">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark site-navbar">
